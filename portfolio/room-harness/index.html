@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>03 · room-harness — 김훈기 포트폴리오</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><span class="brand-badge">PORTFOLIO 2026</span><span>김훈기 · 백엔드 개발자</span></a>
+    <nav class="nav-tabs" aria-label="포트폴리오 메뉴">
+      <a class="tab-btn" href="../">전체 요약</a>
+      <a class="tab-btn" href="../workflow/">01 · 캠페인 여정 워크플로우</a>
+      <a class="tab-btn" href="../push-batch/">02 · 푸시 DB 개선</a>
+      <a class="tab-btn active" href="../room-harness/">03 · room-harness</a>
+    </nav>
+    <button type="button" class="icon-btn" id="themeToggleBtn">다크 모드</button>
+  </div>
+</header>
+<main class="container">
+  <section class="tab-panel active" id="panel-room">
+    <div class="section-head" style="margin-top:4px;">
+      <div>
+        <span class="eyebrow teal">프로젝트 03-A · 출발 배경과 멀티레포 그룹 브랜치</span>
+        <h2>1. AI 활용 중 겪은 불편함에서 출발해 직접 규칙과 요구사항을 정의해 만든 멀티레포 작업방</h2>
+        <p>실무 멀티레포와 개인 게임 개발에서 여러 AI 세션을 쓰며 느낀 불편함을 해결하려고, 필요한 동작 방식과 화면 요구사항을 직접 정의해 AI와 함께 빠르게 만들어 쓰는 개인 생산성 도구입니다.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card" style="border-left:4px solid var(--primary);">
+        <h3>출발점: VS Code 세션·통신 모니터 확장(ccsm) &rarr; 작업방(room-harness)</h3>
+        <p>세션을 여러 개 띄워 두면 어디서 작업이 막혀 내 답변이나 승인을 기다리는지 놓치기 쉬웠습니다. 권한 프롬프트(<strong>입력 대기</strong>)뿐 아니라 말끝으로 선택을 되묻고 멈춘 세션(<strong>질문 대기</strong>·미확인 완료 구분)을 노란 배지와 알림으로 눈에 띄게 잡고, <strong>세션 간 통신 경로(A&rarr;B)와 공유 저장소 연결선</strong>까지 한눈에 보려고 만든 VS Code 확장에서 출발했습니다.</p>
+        <ul>
+          <li><strong>모니터 확장의 한계:</strong> 대기 배지로 막힌 세션을 찾더라도 각 터미널을 일일이 열어 답해야 했고, 로그 추측 방식의 수신 누락과 <code>[그룹]</code> 이름만으로는 여러 레포 브랜치가 격리되지 않는 한계가 있었습니다.</li>
+          <li><strong>방장 세션과 작업방으로 발전:</strong> 사용자 채팅에 방 안의 모든 멤버가 동시에 깨어나 반응하는 비효율을 막기 위해 <strong>방장 세션이 대표로 요청을 받아 필요한 담당 멤버만 호출</strong>하게 했으며, 막힌 질문은 <strong>고정 질문 카드</strong>로 답하고 <strong>동일 이름 그룹 브랜치</strong>·<strong>4벤더 모델 그래프</strong>로 발전시켰습니다.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <h3>멀티레포 그룹 브랜치: 메인방 그룹 &rarr; 서브 이슈 파생 &rarr; 메인방 그룹 머징</h3>
+        <p style="margin-bottom:8px;">여러 레포를 동시에 고쳐도 브랜치 기준이 흔들리지 않도록 <strong>그룹 브랜치</strong> 규칙을 두었습니다.</p>
+        <ul>
+          <li><strong>메인방 — 그룹 브랜치(여러 레포 동일 이름):</strong> 방을 열면 연결된 모든 레포가 똑같은 이름의 그룹 브랜치(<code>feature/&lt;slug&gt;_base</code>)를 기점으로 잡습니다.</li>
+          <li><strong>서브 이슈(서브방) — 그룹의 파생 브랜치:</strong> 쪼개진 서브방과 각 레포 담당 멤버는 그룹 브랜치에서 갈라진 독립 워크트리 파생 브랜치에서 수정합니다.</li>
+          <li><strong>메인방에 그룹 머징:</strong> 앞섬·뒤짐 여부와 테스트·교차 리뷰 통과를 확인한 뒤 각 레포의 메인방 그룹 브랜치로 fast-forward 병합합니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow teal">프로젝트 03-B · 방장 조율 · 팀즈형 답글 흐름 추적 · 요청 카드 정리</span>
+        <h2>2. 방장 단일 수신 · 팀즈형 답글 흐름 추적 · 요청 카드 묶음과 서브방 분리</h2>
+        <p>개념도 위의 번호 핀(1~4)이나 오른쪽 카드를 클릭해 각 운영 규칙의 역할을 확인해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="split-layout" style="margin-bottom:22px;">
+      <div class="shot-window">
+        <div class="shot-header">
+          <div class="shot-dots"><span class="shot-dot" style="background:#ef4444;"></span><span class="shot-dot" style="background:#f59e0b;"></span><span class="shot-dot" style="background:#10b981;"></span></div>
+          <span class="shot-title">구조 개념도 1 · 방장 단일 수신 · 팀즈형 답글 흐름 · 요청 카드 묶음</span>
+          <button type="button" class="zoom-btn" data-zoom="room_concept_flow">전체 화면 확대</button>
+        </div>
+        <div class="shot-stage">
+          <img src="../assets/room_concept_flow.svg" data-img-src="room_concept_flow" alt="room-harness 대화 조율 및 요청 카드 개념도" data-zoom="room_concept_flow">
+          <button type="button" class="pin active" data-rh-pin="1" style="left:72%;top:30%;">1</button>
+          <button type="button" class="pin" data-rh-pin="2" style="left:28%;top:28%;">2</button>
+          <button type="button" class="pin" data-rh-pin="3" style="left:38%;top:72%;">3</button>
+          <button type="button" class="pin" data-rh-pin="4" style="left:72%;top:66%;">4</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="callout-item active" data-rh-card="1">
+          <div class="callout-item-head"><span class="callout-num">1</span> 1줄 보기 방 목록과 상위방·서브방 트리</div>
+          <p style="margin:0;font-size:0.89rem;">방과 서브 이슈가 많아져도 <strong>1줄 보기</strong>와 들여쓴 <strong>서브방 나무 줄기</strong>로 전체 진행 상황과 질문 대기 방을 한눈에 훑어봅니다.</p>
+        </div>
+        <div class="callout-item" data-rh-card="2">
+          <div class="callout-item-head"><span class="callout-num">2</span> 방장 세션 중심 호출 &amp; 팀즈(Teams)형 답글 흐름 추적</div>
+          <p style="margin:0;font-size:0.89rem;">사용자 채팅에 모든 멤버가 우르르 반응하지 않고 <strong>방장 세션이 먼저 받아 순서도에 맞춰 필요한 멤버만 호출</strong>합니다. 여러 에이전트 대화도 팀즈처럼 특정 메시지에 <strong>답글을 달아 갈래별 채팅 흐름을 추적</strong>합니다.</p>
+        </div>
+        <div class="callout-item" data-rh-card="3">
+          <div class="callout-item-head"><span class="callout-num">3</span> 사람용 요약 / 뒷단 문서 분리 &amp; 고정 질문 카드</div>
+          <p style="margin:0;font-size:0.89rem;">채팅창엔 사람이 읽기 쉬운 짧은 결론만 남기고 긴 스키마·diff는 뒷단 작업 문서·노트 경로로만 넘기며, 막힌 결정은 고정 질문 카드에서 즉시 응답합니다.</p>
+        </div>
+        <div class="callout-item" data-rh-card="4">
+          <div class="callout-item-head"><span class="callout-num">4</span> 요청 카드 자동 정리 &amp; 1클릭 서브방 분리</div>
+          <p style="margin:0;font-size:0.89rem;">내가 시킨 말 하나를 요청 카드 하나로 자동 묶어 상태·결론·이어진 흐름을 정리하고, 커지는 작업은 <strong>서브방으로 떼기</strong> 한 번으로 맥락째 분리합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow teal">프로젝트 03-C · 4벤더 모델 그래프 · 타 모델 조작 검수 · 스킬/스케줄 · 무중단 분리</span>
+        <h2>3. 방장 조율 · 4벤더 모델 그래프 · 조작/커넥터 타 모델 검수 · 스킬/스케줄 · 무중단 분리</h2>
+      </div>
+    </div>
+
+    <div class="split-layout" style="margin-bottom:24px;">
+      <div class="shot-window">
+        <div class="shot-header">
+          <div class="shot-dots"><span class="shot-dot" style="background:#ef4444;"></span><span class="shot-dot" style="background:#f59e0b;"></span><span class="shot-dot" style="background:#10b981;"></span></div>
+          <span class="shot-title">구조 개념도 2 · 4벤더 7종 역할 배정 · 타 모델 조작 검수 · 무중단 분리</span>
+          <button type="button" class="zoom-btn" data-zoom="room_concept_arch">전체 화면 확대</button>
+        </div>
+        <div class="shot-stage">
+          <img src="../assets/room_concept_arch.svg" data-img-src="room_concept_arch" alt="room-harness 멀티모델 및 검수 구조 개념도" data-zoom="room_concept_arch">
+        </div>
+      </div>
+
+      <div>
+        <div class="pill-bar" id="rhEngineTabs">
+          <button type="button" class="pill-btn active" data-eng="comm">방장 조율 · 모델 배정 · 답글 흐름</button>
+          <button type="button" class="pill-btn" data-eng="tokens">토큰 절감 · 조작/커넥터 타 모델 검수</button>
+          <button type="button" class="pill-btn" data-eng="knowledge">공통 규칙 · 스킬 등록 · 스케줄 · 브라우저/MCP</button>
+          <button type="button" class="pill-btn" data-eng="hotswap">허브/화면 분리 · 무중단 업데이트</button>
+        </div>
+        <div class="card" id="rhEngineDetail"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:28px;">
+      <div style="margin-bottom:12px;">
+        <strong style="font-size:1rem;">직접 만들어 쓰는 개인 도구 실제 화면 미리보기 (클릭 시 확대)</strong>
+        <p style="margin:2px 0 0;font-size:0.86rem;color:var(--muted);">위 운영 규칙들이 실제 개인 웹 워크벤치 UI에서 동작하는 예시 화면입니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="shot-window">
+          <div class="shot-header">
+            <span class="shot-title">1줄 보기 서브방 · 답글 · DAG</span>
+            <button type="button" class="zoom-btn" data-zoom="room_layout">확대</button>
+          </div>
+          <div class="shot-stage" style="background:#0e171b;">
+            <img src="../assets/room_harness_layout.jpg" data-img-src="room_layout" alt="1줄 보기 서브방 UI" data-zoom="room_layout">
+          </div>
+        </div>
+        <div class="shot-window">
+          <div class="shot-header">
+            <span class="shot-title">요청 카드 정리 &amp; 서브방 분리</span>
+            <button type="button" class="zoom-btn" data-zoom="room_requests">확대</button>
+          </div>
+          <div class="shot-stage" style="background:#0e171b;">
+            <img src="../assets/room_harness_requests.jpg" data-img-src="room_requests" alt="요청 카드 정리 UI" data-zoom="room_requests">
+          </div>
+        </div>
+        <div class="shot-window">
+          <div class="shot-header">
+            <span class="shot-title">4벤더 모델 연결 그래프 설정</span>
+            <button type="button" class="zoom-btn" data-zoom="room_models">확대</button>
+          </div>
+          <div class="shot-stage" style="background:#0e171b;">
+            <img src="../assets/room_harness_models.jpg" data-img-src="room_models" alt="모델 연결 그래프 UI" data-zoom="room_models">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow teal">프로젝트 03-D · 실제 활용 사례와 환경별 보안 경계</span>
+        <h2>4. 실무 멀티레포 백엔드 개발과 개인 게임(마녀상인 배달부) 개발·모바일 원격 운영</h2>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="border-top:4px solid var(--primary);">
+        <span class="eyebrow">적용 01 · 실무 환경 (20+ 멀티레포 백엔드 · 어드민)</span>
+        <h3>여러 레포 스키마·API 동기화와 내부 워크스테이션 보안 검수</h3>
+        <ul>
+          <li><strong>동일 이름 그룹 브랜치 &amp; 공통 규칙 공유:</strong> 백엔드 서비스, 그래프 편집기, 어드민 웹, 배치 등 관련 레포들에 같은 이름의 그룹 브랜치를 열고 프로젝트 공통 규칙을 함께 적용해 필드 불일치 방지</li>
+          <li><strong>내부 워크스테이션 LiteLLM 검수:</strong> 외부 유출 걱정 없이 내부 워크스테이션에 띄운 <code>mistral5</code> · <code>muse5glimmer</code>(비밀키·개인정보 마스킹)로 보안·방장 보고·DB 조회 검수 수행</li>
+          <li><strong>업무 보안 경계 준수:</strong> 회사 환경에서는 외부 원격 접속 기능을 비활성화하고 로컬(<code>127.0.0.1</code>) 전용과 허브·화면 무중단 분리 기능만 사용</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--teal);">
+        <span class="eyebrow teal">적용 02 · 개인 프로젝트 (Godot 2D 게임 '마녀상인 배달부')</span>
+        <h3>이슈 병렬 처리 · Godot 잠금 · 단계별 릴리즈 · WG 인증서 폰 원격 작업</h3>
+        <ul>
+          <li><strong>이슈별 하위방 · 아레나 · Godot 잠금:</strong> 메인방 아래 이슈마다 작업 브랜치 하위방을 열어 병렬 개발하고, 스프라이트·로직 개선은 멀티벤더 <code>아레나</code>로 비교·채택하며 로컬 <code>Godot</code> 실행 차례 잠금으로 충돌 방지</li>
+          <li><strong>단계별 릴리즈 검수방:</strong> 커밋·기록·이슈 누락 대조부터 자동 실행·충돌 관문 검사와 한·영·일 스토어 노트(500자 상한 검사)까지 출시 전 점검을 단계별로 운영</li>
+          <li><strong>WireGuard + 클라이언트 인증서 폰 원격 작업:</strong> 개인 환경에서는 공유기 WireGuard VPN 안에서 미리 등록한 클라이언트 인증서가 있는 기기에서만 접속해, 외출 중에도 폰으로 웹 알림을 받고 질문 응답·승인 처리(민감 설정 변경은 원격 차단)</li>
+        </ul>
+      </div>
+    </div>
+</section>
+</main>
+<div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true">
+  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="확대된 포트폴리오 도식">
+  <div class="lightbox-bar">
+    <span id="lightboxCaption"></span>
+    <button type="button" class="icon-btn" id="closeLightboxBtn" style="background:#1e293b;color:#ffffff;border-color:#475569;">닫기 (ESC)</button>
+  </div>
+</div>
+<div class="toast" id="toastBox"></div>
+<script>
+window.__SPA_MODE__ = false;
+window.__INITIAL_TAB__ = "room";
+window.__PORTFOLIO_IMAGES__ = {"workflow_editor": {"src": "../assets/workflow_editor.svg", "caption": "기능 개념도 · 다단계 캠페인 여정 설계 및 실행/좌표 분리 구조"}, "workflow_report": {"src": "../assets/workflow_report.svg", "caption": "기능 개념도 · 동일 그래프 레이아웃 기반 여정 퍼널 및 스텝 장기 보관 모니터링"}, "room_concept_flow": {"src": "../assets/room_concept_flow.svg", "caption": "구조 개념도 1 · 방장 단일 수신 · 팀즈형 답글 흐름 추적 · 요청 카드 묶음과 서브방 분리"}, "room_concept_arch": {"src": "../assets/room_concept_arch.svg", "caption": "구조 개념도 2 · 4벤더 7종 역할 배정 · 타 모델 조작 검수 · 스킬/스케줄 · 무중단 분리"}, "room_layout": {"src": "../assets/room_harness_layout.jpg", "caption": "개인 도구 실제 화면 예시 · 1줄 보기 서브방 트리 + 답글 흐름 + 작업 순서도(DAG)"}, "room_requests": {"src": "../assets/room_harness_requests.jpg", "caption": "개인 도구 실제 화면 예시 · 요청 카드 정리 기능 (내 지시별 상태 · 답변 · 흐름 묶음)"}, "room_models": {"src": "../assets/room_harness_models.jpg", "caption": "개인 도구 실제 화면 예시 · 4벤더 7종 모델 연결 그래프 설정"}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

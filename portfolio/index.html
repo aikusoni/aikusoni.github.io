@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>김훈기 · 백엔드 개발자 포트폴리오</title>
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./"><span class="brand-badge">PORTFOLIO 2026</span><span>김훈기 · 백엔드 개발자</span></a>
+    <nav class="nav-tabs" aria-label="포트폴리오 메뉴">
+      <a class="tab-btn active" href="./">전체 요약</a>
+      <a class="tab-btn" href="./workflow/">01 · 캠페인 여정 워크플로우</a>
+      <a class="tab-btn" href="./push-batch/">02 · 푸시 DB 개선</a>
+      <a class="tab-btn" href="./room-harness/">03 · room-harness</a>
+    </nav>
+    <button type="button" class="icon-btn" id="themeToggleBtn">다크 모드</button>
+  </div>
+</header>
+<main class="container">
+  <section class="tab-panel active" id="panel-overview">
+    <div class="hero">
+      <div>
+        <span class="eyebrow" style="background:#38bdf8;color:#0f172a;">PORTFOLIO · 2026</span>
+        <h1>김훈기 <span style="font-size:1.08rem;font-weight:600;color:#93c5fd;margin-left:6px;">백엔드 개발자</span></h1>
+        <p>시간당 수천만 건의 이벤트가 유입되는 마케팅 자동화 SaaS 환경에서 백엔드·배치·어드민 기능을 개발하고 운영 병목을 개선해 왔습니다. 여러 레포 개발에 AI를 쓰면서 겪은 불편함(답변 대기 세션 놓침, 전 멤버 동시 반응 비효율, 멀티레포 브랜치 관리)을 해결하려고 필요한 동작 규칙과 화면 구성을 직접 정의해 개인 생산성 도구(ccsm · room-harness)도 만들어 활용하고 있습니다.</p>
+        <div class="hero-actions">
+          <button type="button" class="action-chip" id="copyEmailBtn">이메일 복사: aikusoni@gmail.com</button>
+          <a class="action-chip" href="https://github.com/aikusoni" target="_blank" rel="noopener">GitHub · github.com/aikusoni</a>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div><strong>분야</strong> · 이커머스 마케팅 자동화 SaaS 백엔드 개발</div>
+        <div><strong>경력</strong> · 11년 9개월</div>
+        <div><strong>주력</strong> · Java 21, Spring, Kafka, Python, React</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div><h2>수록 작업 (카드를 클릭하면 상세 페이지로 이동합니다)</h2></div>
+    </div>
+
+    <div class="grid-3">
+      <a class="card clickable" href="./workflow/">
+        <span class="eyebrow">01 · 캠페인 여정 워크플로우</span>
+        <h3>여정 설계 화면 · 퍼널 리포트 &amp; 백엔드 처리</h3>
+        <p style="margin:0;">시간당 수천만 건 유입 서비스에 결합하는 다단계 여정 시스템(베타) — 공통 그래프 모듈·비동기 분리·스텝 상태 장기 보관·동시성 검증</p>
+      </a>
+
+      <a class="card clickable" href="./push-batch/">
+        <span class="eyebrow amber">02 · 대량 배치 DB 개선</span>
+        <h3>동시 다발 100만 명 푸시 타게팅 60분 &rarr; 3~5분</h3>
+        <p style="margin:0;">100만 명 규모 배치가 동시에 여럿 돌 때 공유 파티션 테이블에 몰리던 락·인덱스 경합을 작업별 임시 테이블 격리로 해소</p>
+      </a>
+
+      <a class="card clickable" href="./room-harness/">
+        <span class="eyebrow teal">03 · 멀티레포 통합 작업방</span>
+        <h3>room-harness (개인 멀티레포 작업방 도구)</h3>
+        <p style="margin:0;">AI 활용 중 직접 겪은 불편함을 해결하려고 방장 조율·그룹 브랜치·답글 흐름·요청 카드·타 모델 교차 검수 규칙을 정의해 만든 개인 도구</p>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <div><h2>주요 기능 개념도 미리보기 (클릭 시 원본 확대)</h2></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="shot-window">
+        <div class="shot-header">
+          <span class="shot-title">기능 개념도 · 다단계 여정 그래프 설계 및 실행/좌표 분리</span>
+          <button type="button" class="zoom-btn" data-zoom="workflow_editor">확대</button>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/workflow_editor.svg" data-img-src="workflow_editor" alt="캠페인 여정 그래프 설계 개념도" data-zoom="workflow_editor">
+        </div>
+      </div>
+      <div class="shot-window">
+        <div class="shot-header">
+          <span class="shot-title">기능 개념도 · 동일 그래프 재사용 퍼널 &amp; 스텝 장기 보관 모니터링</span>
+          <button type="button" class="zoom-btn" data-zoom="workflow_report">확대</button>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/workflow_report.svg" data-img-src="workflow_report" alt="여정 퍼널 리포트 개념도" data-zoom="workflow_report">
+        </div>
+      </div>
+      <div class="shot-window">
+        <div class="shot-header">
+          <span class="shot-title">구조 개념도 · room-harness 방장 단일 수신 · 답글 흐름 · 요청 카드</span>
+          <button type="button" class="zoom-btn" data-zoom="room_concept_flow">확대</button>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/room_concept_flow.svg" data-img-src="room_concept_flow" alt="room-harness 대화 조율 구조 개념도" data-zoom="room_concept_flow">
+        </div>
+      </div>
+      <div class="shot-window">
+        <div class="shot-header">
+          <span class="shot-title">구조 개념도 · room-harness 4벤더 모델 · 타 모델 검수 · 무중단 분리</span>
+          <button type="button" class="zoom-btn" data-zoom="room_concept_arch">확대</button>
+        </div>
+        <div class="shot-stage">
+          <img src="./assets/room_concept_arch.svg" data-img-src="room_concept_arch" alt="room-harness 멀티모델 및 검수 구조 개념도" data-zoom="room_concept_arch">
+        </div>
+      </div>
+    </div>
+</section>
+</main>
+<div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true">
+  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="확대된 포트폴리오 도식">
+  <div class="lightbox-bar">
+    <span id="lightboxCaption"></span>
+    <button type="button" class="icon-btn" id="closeLightboxBtn" style="background:#1e293b;color:#ffffff;border-color:#475569;">닫기 (ESC)</button>
+  </div>
+</div>
+<div class="toast" id="toastBox"></div>
+<script>
+window.__SPA_MODE__ = false;
+window.__INITIAL_TAB__ = "overview";
+window.__PORTFOLIO_IMAGES__ = {"workflow_editor": {"src": "./assets/workflow_editor.svg", "caption": "기능 개념도 · 다단계 캠페인 여정 설계 및 실행/좌표 분리 구조"}, "workflow_report": {"src": "./assets/workflow_report.svg", "caption": "기능 개념도 · 동일 그래프 레이아웃 기반 여정 퍼널 및 스텝 장기 보관 모니터링"}, "room_concept_flow": {"src": "./assets/room_concept_flow.svg", "caption": "구조 개념도 1 · 방장 단일 수신 · 팀즈형 답글 흐름 추적 · 요청 카드 묶음과 서브방 분리"}, "room_concept_arch": {"src": "./assets/room_concept_arch.svg", "caption": "구조 개념도 2 · 4벤더 7종 역할 배정 · 타 모델 조작 검수 · 스킬/스케줄 · 무중단 분리"}, "room_layout": {"src": "./assets/room_harness_layout.jpg", "caption": "개인 도구 실제 화면 예시 · 1줄 보기 서브방 트리 + 답글 흐름 + 작업 순서도(DAG)"}, "room_requests": {"src": "./assets/room_harness_requests.jpg", "caption": "개인 도구 실제 화면 예시 · 요청 카드 정리 기능 (내 지시별 상태 · 답변 · 흐름 묶음)"}, "room_models": {"src": "./assets/room_harness_models.jpg", "caption": "개인 도구 실제 화면 예시 · 4벤더 7종 모델 연결 그래프 설정"}};
+</script>
+<script src="./assets/app.js"></script>
+</body>
+</html>
