@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 920" width="1440" height="920" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif">
+  <rect width="1440" height="920" fill="#f8fafc"/>
+  <!-- Header -->
+  <rect x="28" y="24" width="1384" height="72" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="48" y="43" width="244" height="34" rx="17" fill="#dbeafe"/>
+  <text x="170" y="65" text-anchor="middle" font-size="14" font-weight="800" fill="#1e40af">구조 개념도 2 · 멀티모델 &amp; 안전·운영 구조</text>
+  <text x="310" y="67" font-size="20.5" font-weight="800" fill="#0f172a">4벤더 7종 역할 배정 · 타 모델 조작 검수 · 스킬/스케줄 · 허브 무중단 분리</text>
+  <text x="1390" y="65" text-anchor="end" font-size="13.5" font-weight="700" fill="#475569">역할별 모델 연결 + 내부 워크스테이션 보안 검수 + 무중단 화면 반영</text>
+
+  <!-- Left Panel: 4-Vendor 7-Model Mapping -->
+  <rect x="28" y="114" width="710" height="668" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="52" y="154" font-size="18" font-weight="800" fill="#0f172a">1. 역할별 4벤더 7종 모델 연결 그래프</text>
+  <rect x="556" y="132" width="158" height="30" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="635" y="152" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">잔여 한도 비율 자동 분배</text>
+  <line x1="52" y1="174" x2="714" y2="174" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Row 1 -->
+  <rect x="52" y="194" width="662" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="70" y="228" font-size="15" font-weight="800" fill="#0f172a">방장 (조율 · 계획)</text>
+  <text x="70" y="252" font-size="12.5" fill="#64748b">사용자 채팅 대표 수신</text>
+  <text x="252" y="239" text-anchor="middle" font-size="18" font-weight="900" fill="#0f766e">→</text>
+  <rect x="276" y="213" width="156" height="38" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.6"/>
+  <text x="354" y="237" text-anchor="middle" font-size="13.5" font-weight="800" fill="#3730a3">Claude Opus 5.6</text>
+
+  <!-- Row 2 -->
+  <rect x="52" y="284" width="662" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="70" y="318" font-size="15" font-weight="800" fill="#0f172a">멤버 · 서브방 구현</text>
+  <text x="70" y="342" font-size="12.5" fill="#64748b">레포별 파생 워크트리 수정</text>
+  <text x="252" y="329" text-anchor="middle" font-size="18" font-weight="900" fill="#0f766e">→</text>
+  <rect x="276" y="303" width="114" height="38" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.6"/>
+  <text x="333" y="327" text-anchor="middle" font-size="13.5" font-weight="800" fill="#3730a3">Sonnet 5.6</text>
+  <rect x="400" y="303" width="132" height="38" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="466" y="327" text-anchor="middle" font-size="13.5" font-weight="800" fill="#075985">gpt-6.3-astra</text>
+  <rect x="542" y="303" width="156" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="620" y="327" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">agy · gemini-4-neon</text>
+
+  <!-- Row 3 -->
+  <rect x="52" y="374" width="662" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="70" y="408" font-size="15" font-weight="800" fill="#0f172a">교차 코드 리뷰</text>
+  <text x="70" y="432" font-size="12.5" fill="#64748b">작성하지 않은 타 벤더 검증</text>
+  <text x="252" y="419" text-anchor="middle" font-size="18" font-weight="900" fill="#0f766e">→</text>
+  <rect x="276" y="393" width="166" height="38" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="359" y="417" text-anchor="middle" font-size="13.5" font-weight="800" fill="#075985">gpt-6.3-astra (high)</text>
+  <rect x="452" y="393" width="114" height="38" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.6"/>
+  <text x="509" y="417" text-anchor="middle" font-size="13.5" font-weight="800" fill="#3730a3">Opus 5.6</text>
+
+  <!-- Row 4 -->
+  <rect x="52" y="464" width="662" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="70" y="498" font-size="15" font-weight="800" fill="#0f172a">명령 · 조작 빠른 검수</text>
+  <text x="70" y="522" font-size="12.5" fill="#64748b">실행 승인 전 사전 점검</text>
+  <text x="252" y="509" text-anchor="middle" font-size="18" font-weight="900" fill="#0f766e">→</text>
+  <rect x="276" y="483" width="156" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="354" y="507" text-anchor="middle" font-size="13.5" font-weight="800" fill="#166534">Claude Haiku 5.5</text>
+
+  <!-- Row 5 -->
+  <rect x="52" y="554" width="662" height="78" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="70" y="588" font-size="15" font-weight="800" fill="#0f172a">보안 감시 · 요약 회고</text>
+  <text x="70" y="612" font-size="12.5" fill="#64748b">내부 워크스테이션 LiteLLM</text>
+  <text x="252" y="599" text-anchor="middle" font-size="18" font-weight="900" fill="#0f766e">→</text>
+  <rect x="276" y="573" width="198" height="38" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="375" y="597" text-anchor="middle" font-size="13" font-weight="800" fill="#6b21a8">mistral5 (보안·방장 감시)</text>
+  <rect x="484" y="573" width="214" height="38" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.6"/>
+  <text x="591" y="597" text-anchor="middle" font-size="13" font-weight="800" fill="#6b21a8">muse5glimmer (요약·회고)</text>
+
+  <!-- Quota Bar -->
+  <rect x="52" y="652" width="662" height="106" rx="11" fill="#0f172a"/>
+  <text x="72" y="684" font-size="14" font-weight="800" fill="#e2e8f0">구독 잔여 한도 비율 분배 &amp; 문맥이 길어질 때 요약 인계</text>
+  <text x="694" y="684" text-anchor="end" font-size="13" font-weight="800" fill="#5eead4">특정 벤더 한도 고갈 방지</text>
+  <rect x="72" y="704" width="280" height="16" rx="8" fill="#6366f1"/>
+  <rect x="356" y="704" width="214" height="16" rx="8" fill="#0ea5e9"/>
+  <rect x="574" y="704" width="120" height="16" rx="8" fill="#f59e0b"/>
+  <text x="72" y="742" font-size="12" fill="#94a3b8">Claude 45% (Opus · Sonnet · Haiku)  |  GPT 6.3 Astra 35%  |  agy Neon 20%</text>
+
+  <!-- Right Panel: Cross-Model Audit Gate + Extensions -->
+  <rect x="756" y="114" width="656" height="668" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="780" y="154" font-size="18" font-weight="800" fill="#0f172a">2. 타 모델 교차 검수 절차 &amp; 공통 규칙 · 스킬 · 스케줄</text>
+  <rect x="1238" y="132" width="150" height="30" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="1313" y="152" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">독단 실행 방지 · 자동화</text>
+  <line x1="780" y1="174" x2="1388" y2="174" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Audit Gate Box -->
+  <rect x="780" y="196" width="608" height="226" rx="12" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+  <text x="800" y="228" font-size="15.5" font-weight="800" fill="#9f1239">데이터 커넥터 · 시스템 조작 타 모델 검수 절차</text>
+  <text x="1368" y="228" text-anchor="end" font-size="13" font-weight="800" fill="#be123c">작업 모델 단독 실행 차단</text>
+
+  <rect x="800" y="248" width="168" height="150" rx="9" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="814" y="278" font-size="14" font-weight="800" fill="#881337">1) 멤버 도구 요청</text>
+  <text x="814" y="306" font-size="12.8" fill="#334155">DB·로그 커넥터</text>
+  <text x="814" y="326" font-size="12.8" fill="#334155">조회 또는 시스템</text>
+  <text x="814" y="346" font-size="12.8" fill="#334155">조작 명령 요청</text>
+
+  <text x="983" y="326" text-anchor="middle" font-size="20" font-weight="900" fill="#e11d48">→</text>
+
+  <rect x="998" y="248" width="186" height="150" rx="9" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="1012" y="278" font-size="14" font-weight="800" fill="#881337">2) 타 모델 교차 검수</text>
+  <text x="1012" y="306" font-size="12.8" font-weight="700" fill="#1e293b">Haiku 5.5 명령 점검</text>
+  <text x="1012" y="326" font-size="12.8" font-weight="700" fill="#1e293b">+ 내부 mistral5</text>
+  <text x="1012" y="346" font-size="12.5" fill="#475569">(개인정보 마스킹) 검수</text>
+
+  <text x="1199" y="326" text-anchor="middle" font-size="20" font-weight="900" fill="#15803d">→</text>
+
+  <rect x="1214" y="248" width="154" height="150" rx="9" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
+  <text x="1228" y="278" font-size="14" font-weight="800" fill="#166534">3) 안전 실행</text>
+  <text x="1228" y="306" font-size="12.8" fill="#334155">읽기 전용·건수</text>
+  <text x="1228" y="326" font-size="12.8" fill="#334155">상한 적용 또는</text>
+  <text x="1228" y="346" font-size="12.8" fill="#334155">오너 승인 후 실행</text>
+
+  <!-- 2x2 Extension Boxes -->
+  <rect x="780" y="442" width="296" height="150" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="798" y="476" font-size="15" font-weight="800" fill="#0f172a">스킬(Skill) 등록 · 재사용</text>
+  <text x="798" y="506" font-size="13" fill="#475569">자주 쓰는 개발·검수 절차를 스킬</text>
+  <text x="798" y="527" font-size="13" fill="#475569">문서로 등록해 방과 멤버에 재사용</text>
+  <text x="798" y="548" font-size="12.5" fill="#0f766e">(외부 반입 시 위험 권한 제거)</text>
+
+  <rect x="1092" y="442" width="296" height="150" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1110" y="476" font-size="15" font-weight="800" fill="#0f172a">주기적 스케줄 · 루틴 작업</text>
+  <text x="1110" y="506" font-size="13" fill="#475569">정해진 시각·주기마다 점검·집계·</text>
+  <text x="1110" y="527" font-size="13" fill="#475569">회고 루틴을 자동 실행하여 일반</text>
+  <text x="1110" y="548" font-size="13" fill="#475569">채팅 요청과 분리 관리</text>
+
+  <rect x="780" y="608" width="296" height="150" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="798" y="642" font-size="15" font-weight="800" fill="#0f172a">프로젝트 간 공통 규칙 · 회고 공유</text>
+  <text x="798" y="672" font-size="13" fill="#475569">프로젝트별 공통 규칙 문서를 방마다</text>
+  <text x="798" y="693" font-size="13" fill="#475569">일관되게 공유하고, 이전 작업의</text>
+  <text x="798" y="714" font-size="13" fill="#475569">해결 노트를 다음 방에서 참고</text>
+
+  <rect x="1092" y="608" width="296" height="150" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1110" y="642" font-size="15" font-weight="800" fill="#0f172a">브라우저 제어 · MCP 연동</text>
+  <text x="1110" y="672" font-size="13" fill="#475569">격리 확인용 Playwright 브라우저와</text>
+  <text x="1110" y="693" font-size="13" fill="#475569">실제 로그인 크롬 탭 공유(입력·전송</text>
+  <text x="1110" y="714" font-size="13" fill="#475569">행동마다 개별 승인) 분리</text>
+
+  <!-- Bottom Live Swap Bar -->
+  <rect x="28" y="800" width="1384" height="96" rx="14" fill="#0f172a"/>
+  <rect x="46" y="816" width="296" height="64" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="64" y="843" font-size="14" font-weight="800" fill="#38bdf8">1) 세션 호스트 프로세스</text>
+  <text x="64" y="866" font-size="12.5" fill="#cbd5e1">실행 중인 에이전트 세션 상주 유지</text>
+
+  <rect x="358" y="816" width="296" height="64" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="376" y="843" font-size="14" font-weight="800" fill="#38bdf8">2) 도구 · 커넥터 서버</text>
+  <text x="376" y="866" font-size="12.5" fill="#cbd5e1">타 모델 검수 · DB 커넥터 · 스케줄 처리</text>
+
+  <rect x="670" y="816" width="276" height="64" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="688" y="843" font-size="14" font-weight="800" fill="#38bdf8">3) 룸 허브 서버</text>
+  <text x="688" y="866" font-size="12.5" fill="#cbd5e1">메시지 큐 · 답글 흐름 · 상태 중계</text>
+
+  <rect x="962" y="816" width="432" height="64" rx="10" fill="#133539" stroke="#2dd4bf" stroke-width="1.6"/>
+  <text x="980" y="843" font-size="14" font-weight="800" fill="#5eead4">4) 웹 화면 무중단 분리 적용</text>
+  <text x="980" y="866" font-size="12.5" fill="#cbd5e1">사용 중 변경사항이 올라와도 세션 중단 없이 화면만 즉시 반영</text>
+</svg>
